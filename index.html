@@ -11,9 +11,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Spin clock</title>
-<meta name="claude:search" content="A live real-time desk clock drawn as a glass capsule holding a metal cylinder with three rolling number drums for hours, minutes and seconds. Numbers turn on real 3D drums with an optional soft tick sound, and the day and date show below. Choose a gold, brushed silver or black capsule; tap for full screen. Works as an iPhone home-screen clock or a Mac wallpaper page.">
+<meta name="claude:search" content="A live real-time desk clock drawn as a glass capsule holding a metal cylinder with three rolling number drums for hours, minutes and seconds. Numbers turn on real 3D drums; the left drum turns through the days of the week and the date sits below. Tap to reveal hidden controls for look, tick sound, a countdown timer and an alarm. Choose a gold, brushed silver or black capsule; tap for full screen. Works as an iPhone home-screen clock or a Mac wallpaper page.">
 <style>
-@font-face{font-family:"Spin Mark";font-weight:700;src:url(data:font/woff;base64,d09GRgABAAAAAAUEAAwAAAAABjAAAQABAAAAAAAAAAAAAAAAAAAAAAAAAABHUE9TAAAEvAAAAEYAAABe2DjnRk9TLzIAAALgAAAAUwAAAGBkFVmWY21hcAAAAzQAAAAzAAAAPAB1AI9nYXNwAAAErAAAABAAAAAQABcACWdseWYAAAEcAAABLwAAAUBUGV/7aGVhZAAAAngAAAA2AAAANglr225oaGVhAAACwAAAACAAAAAkEf0KJ2htdHgAAAKwAAAAEAAAABAeJQG4bG9jYQAAAmwAAAAKAAAACgC+AGttYXhwAAACTAAAAB0AAAAgABIA425hbWUAAANoAAABLgAAAmA1WUnkcG9zdAAABJgAAAATAAAAIP9pAGZ4nGNgYuBiYGB3Y41jYAexGBWZFRnBkJlV/S9T478kpvOM85jO/0v6y8b47Rcjy78/rHG/FjEJMP5iYGBmuM7AwPaNNY5BgkGVwYiBgVGEj0VZUVDRSI5FVISNXY6Z0USPCSxgxySMYLJ90/LOrJ/g+0ea+bJ1eU6sq3pLX0p/lNY/QwEtD4u/d5mULTy0BMIUXHK8/75gkvDOcVFgrA4oCzWV52GN45I28Mvzbpsrxa4fWMr4T0pfRezfPxEl/b8/9S3luf7d5VKwZGBgArmM3ZA1jkGQQY6BQZMR5CYmURE+Jnaw7xBuYfL618u8aNrFZmvD4DxbxkP//P4l/MtmuitqEu74j4Xxj2O4iShrnF3RwuTwplgH0b8PGX8xbtKwUBb4d0tA2YIBANShVYgAeJxjYGRgYGBhqGFgZ0hlYGEA8RCAiYERABYVAPYAAAAAAAAAAB4AawCgAAAAAQAAAAEAQva9Ff5fDzz1ABkIAAAAAADJwcOwAAAAANUrzN3+Nf31DRsHrAABAAkAAgAAAAAAAAgAAAAHUAAKB3EA1wdkANd4nGNgZGBgE/kXxjCNd9o/039mvNIMjAyogAUAhK4FPXicY2Bm62Daw8DKwMC4iHERAwOTF4xmuMgiycDAxMbKzsDAwMTAzMDAwMiABBz9Xd0YFBgcGYLYRP6FMUxjE2FcBVPDvI81joGBQYGBCQBBxgtfAHicHcoxEcAgEACwwHNVgAhsUAl1igOcPVemLEFFoAvl2gw8mqJ6fZmYv7lz3YUDkhsI/gB4nH2RPU7DQBCFvyXhr6ChTrEFBSlixy5J5QQjBSEogigoIjmOlVhsbCtrEnIlDsJhOAVitESWQGil1ZuZN2/+gGOeaaHap6Cm4LDiXE0dPuBEVQ63CNWbw2066t3hQy7Uh8NHdNQnI0oqdqzJWbCkRnNJShdNSJ+APpoZOzRDYSUUaG7xxFNSkGMxJGyxvAjzmiERmghLLcorEkGp6Ec8EPPImK7oRBgMutGFFSvDkrFmQ8bcMTck5FJvhiFD80rBXHiamqX4IioSUmeFeDKHkQ4yCvk9zqRWTcUVPj5beR5JI9ujZM0Cv5FtpTOfO8aMiLlnQkzP1fFEdYVhwk5qlaJXk8nGDHMCYX7vd+C2ccPgD35vn/E7pvexJ5nekss9dEP954rBf9pfHfZcYQAAeJxjYGYAg/9pDGkMWAAAKe0BzwAAAAADAAgAAgAQAAH//wADeJwtyiEOgDAUBNH3oaJBoxA9AZdCoCAIwv1LWsiKzc6OwKRYxbk9lyxBrdoTx3435luSoXc2mLu5KKLTxsP4Gz0vqHcGOwAA) format("woff")}
+@font-face{font-family:"Spin Mark";font-weight:700;src:url(data:font/woff;base64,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) format("woff")}
 :root{color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -23,63 +23,89 @@ body{display:flex;align-items:center;justify-content:center;padding:env(safe-are
 </head>
 <body>
 <style>
-.stage{display:flex;flex-direction:column;align-items:center;gap:calc(min(64vw,58vh*3.17)*.025)}
-.cap{position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect;width:min(64vw,calc(58vh*var(--ar)));aspect-ratio:var(--ar);background:center/100% 100% no-repeat var(--img)}
+.stage{display:flex;flex-direction:column;align-items:center;gap:calc(min(64vw,58vh*3.17)*.02)}
+.cap{position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect;width:min(64vw,calc(58vh*var(--ar)));aspect-ratio:var(--ar);background:center/100% 100% no-repeat var(--img);transition:filter .3s}
+.cap.ring{animation:glow 1s ease-in-out infinite}
+@keyframes glow{50%{filter:brightness(1.35) drop-shadow(0 0 18px rgba(255,210,120,.5))}}
 .drum{position:absolute;overflow:hidden;
  -webkit-mask-image:linear-gradient(180deg,transparent 3%,#000 30%,#000 70%,transparent 97%);
  mask-image:linear-gradient(180deg,transparent 3%,#000 30%,#000 70%,transparent 97%)}
 .cell{position:absolute;left:0;right:0;top:50%;display:flex;align-items:center;justify-content:center;line-height:1;will-change:transform,opacity;font-family:var(--font);font-stretch:var(--fs);font-weight:var(--fw);font-variant-numeric:lining-nums tabular-nums;color:var(--ink);mix-blend-mode:var(--blend)}
-.name{position:absolute;display:flex;align-items:center;justify-content:center;font-family:"Spin Mark",var(--font);font-stretch:var(--fs);font-weight:700;letter-spacing:.06em;padding-left:.06em;color:var(--ink);mix-blend-mode:var(--blend);overflow:hidden;
- -webkit-mask-image:linear-gradient(180deg,transparent 3%,#000 30%,#000 70%,transparent 97%);mask-image:linear-gradient(180deg,transparent 3%,#000 30%,#000 70%,transparent 97%)}
-.name span{display:block;white-space:nowrap;animation:roll 1.4s cubic-bezier(.25,1.3,.45,1) both}
-@keyframes roll{from{transform:translateY(-120%) scaleY(.4);opacity:0}to{transform:none;opacity:1}}
+.days .cell{font-family:"Spin Mark",var(--font);font-weight:700;letter-spacing:.08em;padding-left:.08em}
 .seam{position:absolute;width:2px;margin-left:-1px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85) 6%,rgba(0,0,0,.85) 94%,transparent);box-shadow:1px 0 0 rgba(255,255,255,.3)}
-.date{font-family:var(--font);font-stretch:var(--fs);font-weight:500;color:var(--dateInk);font-size:calc(min(64vw,58vh*3.17)*.017);letter-spacing:.22em;opacity:.7}
-.hint{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .8s}
-.hint.off{opacity:0;pointer-events:none}
-.skins{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.skins button{font:600 15px/1 -apple-system,system-ui,sans-serif;color:#ddd;background:#1b1b1d;border:1px solid #3a3a3d;border-radius:22px;min-height:44px;padding:0 20px;cursor:pointer}
-.skins button.on{background:#e9e9ea;color:#111}
-.skins button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.tip{color:#77777b;font:13px/1.4 -apple-system,system-ui,sans-serif;text-align:center}
+.status{min-height:1.2em;display:flex;gap:2.2em;font:500 calc(min(64vw,58vh*3.17)*.017)/1.2 var(--font);font-stretch:condensed;letter-spacing:.2em;color:var(--dateInk);opacity:.75}
+.status:empty{opacity:0}
+.status{letter-spacing:.24em}
 </style>
 <div class="stage">
   <div class="cap" id="cap">
-    <div class="name" id="name"><span>RABAA</span></div>
+    <div class="drum days" id="left"></div>
     <div class="seam"></div><div class="seam"></div><div class="seam"></div>
     <div class="drum"></div>
     <div class="drum"></div>
     <div class="drum"></div>
   </div>
-  <div class="date" id="date"></div>
+  <div class="status" id="status"></div>
 </div>
-<div class="hint" id="hint">
-  <div class="skins" id="skins">
-    <button data-s="gold">Gold</button>
-    <button data-s="silver">Silver</button>
-    <button data-s="black">Black</button>
-    <button id="snd">Sound off</button>
+
+<style>
+.panel{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(680px,calc(100vw - 24px));background:rgba(24,24,26,.92);border:1px solid #333;border-radius:20px;padding:14px;display:grid;gap:12px;font:15px/1.3 -apple-system,system-ui,sans-serif;color:#ddd;transition:opacity .5s,transform .5s;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.panel.off{opacity:0;pointer-events:none;transform:translate(-50%,12px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row .lab{width:56px;color:#8a8a8e;font-size:13px}
+.panel button,.panel input{font:600 15px/1 -apple-system,system-ui,sans-serif;color:#ddd;background:#2a2a2d;border:1px solid #3d3d41;border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
+.panel input{font-size:16px;padding:0 12px;color-scheme:dark;cursor:text}
+.panel button.on{background:#e9e9ea;color:#111}
+.panel button.go{background:#c9a248;color:#111;border-color:#c9a248}
+.panel button:focus-visible,.panel input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.mins{min-width:72px;text-align:center;font-variant-numeric:tabular-nums}
+.ringmsg{position:fixed;top:calc(24px + env(safe-area-inset-top));left:0;right:0;text-align:center;font:600 18px/1.3 -apple-system,system-ui,sans-serif;color:#f0d38a;letter-spacing:.06em;display:none}
+.ringmsg.show{display:block;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+</style>
+<div class="ringmsg" id="ringmsg">Tap anywhere to stop</div>
+<div class="panel off" id="panel">
+  <div class="row">
+    <span class="lab">Look</span>
+    <button data-s="gold">Gold</button><button data-s="silver">Silver</button><button data-s="black">Black</button>
+    <button id="snd">Tick off</button><button id="fs">Full screen</button>
   </div>
-  <div class="tip">Tap the clock for full screen · iPhone: Share → Add to Home Screen</div>
+  <div class="row">
+    <span class="lab">Timer</span>
+    <button data-m="1">1</button><button data-m="5">5</button><button data-m="10">10</button><button data-m="30">30</button>
+    <button id="tminus" aria-label="One minute less">−</button><span class="mins" id="tmins">5 min</span><button id="tplus" aria-label="One minute more">+</button>
+    <button class="go" id="tgo">Start</button>
+  </div>
+  <div class="row">
+    <span class="lab">Alarm</span>
+    <input type="time" id="atime" value="07:00" aria-label="Alarm time">
+    <button id="aset">Alarm off</button>
+  </div>
 </div>
+
 <script>
 {
-// Drum windows measured from each image, in % of the image.
+// Drum windows measured from each image, in % of the image. x = [left drum, seam, seam, seam, right end]
 const SKINS={
   gold:{img:'gold.jpg',ar:1920/605,top:12,bot:89,x:[11.5,30.2,48.9,67.6,86.3],ink:'#2a1a03',blend:'multiply',op:.9,date:'#c9a248'},
   silver:{img:'silver.jpg',ar:1920/605,top:12,bot:89,x:[11.5,30.2,48.9,67.6,86.3],ink:'#141414',blend:'multiply',op:.88,date:'#bdbdc0'},
   black:{img:'black.jpg',ar:1920/605,top:12,bot:89,x:[11.5,30.2,48.9,67.6,86.3],ink:'#f2f2f2',blend:'normal',op:.92,date:'#d8d8da'}
 };
 const FONT='"HelveticaNeue-CondensedBold","Helvetica Neue Condensed Bold","Helvetica Neue",Helvetica,"Arial Narrow",sans-serif';
-const cap=document.getElementById('cap'),dateEl=document.getElementById('date');
+const $=id=>document.getElementById(id);
+const cap=$('cap'),status=$('status'),panel=$('panel');
 const RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Each drum is a real cylinder: numbers sit around it at a fixed angle step and turn with it.
-const specs=[{n:24,get:d=>d.getHours(),step:56,k:2},{n:60,get:d=>d.getMinutes(),step:56,k:2},{n:60,get:d=>d.getSeconds(),step:27,k:4}];
-const els=[...cap.querySelectorAll('.drum')];
+let store={};try{store=JSON.parse(localStorage.getItem('spinClock')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('spinClock',JSON.stringify(store))}catch(e){}}
+
+// ---------- 3D drums ----------
+const WEEK=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
+const specs=[{n:7,get:d=>d.getDay(),step:56,k:2,label:v=>WEEK[v],day:true},{n:24,get:d=>d.getHours(),step:56,k:2},{n:60,get:d=>d.getMinutes(),step:56,k:2},{n:60,get:d=>d.getSeconds(),step:27,k:4}];
+const els=[...cap.querySelectorAll('.drum')];// [days, hours, minutes, seconds]
 const drums=els.map((el,i)=>{
   const sp=specs[i],cells=[];
   for(let j=-sp.k;j<=sp.k;j++){const c=document.createElement('div');c.className='cell';el.appendChild(c);cells.push(c)}
-  return{el,cells,n:sp.n,get:sp.get,step:sp.step*Math.PI/180,k:sp.k,small:i===2,last:null,pos:0,from:0,to:0,t0:0,R:0,row:0};
+  return{el,cells,n:sp.n,get:sp.get,label:sp.label||(v=>String(v).padStart(2,'0')),day:!!sp.day,step:sp.step*Math.PI/180,k:sp.k,small:i===3,last:null,pos:0,from:0,to:0,t0:0,R:0};
 });
 let op=.9;
 function render(d){
@@ -88,22 +114,21 @@ function render(d){
     const j=idx-d.k,th=(j-frac)*d.step;
     if(Math.abs(th)>=Math.PI/2){c.style.opacity=0;return}
     const v=((base+j)%d.n+d.n)%d.n,cos=Math.cos(th);
-    const txt=String(v).padStart(2,'0');if(c.textContent!==txt)c.textContent=txt;
+    const txt=d.label(v);if(c.textContent!==txt)c.textContent=txt;
     c.style.transform=`translateY(calc(-50% + ${(d.R*Math.sin(th)).toFixed(2)}px)) scaleY(${cos.toFixed(3)})`;
     c.style.opacity=(op*Math.pow(cos,1.6)).toFixed(3);
   });
 }
 function layout(){
   for(const d of drums){
-    const h=d.el.clientHeight;
+    const h=d.el.clientHeight,w=d.el.clientWidth;
     d.R=d.small?h*.56:h*.64;
-    const w=d.el.clientWidth,fs=d.small?Math.min(h*.22,w*.36):Math.min(h*.48,w*.6);
+    let fs=d.small?Math.min(h*.22,w*.36):Math.min(h*.48,w*.6);
+    if(d.day){const c=d.cells[d.k],old=c.textContent;c.style.fontSize='100px';c.textContent='WEDNESDAY';c.style.width='max-content';const tw=c.getBoundingClientRect().width||1;c.style.width='';c.textContent=old;fs=Math.min(100*w*.84/tw,h*.14)}
     for(const c of d.cells){c.style.fontSize=fs+'px';c.style.height=(fs*1.1)+'px'}
     render(d);
   }
-  const nm=document.getElementById('name'),sp=nm.firstElementChild;nm.style.fontSize='100px';const w=sp.getBoundingClientRect().width||1;nm.style.fontSize=Math.min(100*nm.clientWidth*.74/w,nm.clientHeight*.2)+'px';
 }
-// Smooth turn with a small mechanical overshoot.
 const DUR=650;
 function ease(t){const c1=1.4,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)}
 let anim=false;
@@ -124,22 +149,49 @@ function go(d,target,instant){
   d.from=d.pos;d.to=target;d.t0=performance.now();
   if(!anim){anim=true;requestAnimationFrame(frame)}
 }
-// Sound: a soft mechanical click made in the browser, no file needed.
-let actx=null,soundOn=false;
-try{soundOn=localStorage.getItem('spinSound')==='1'}catch(e){}
-const sndBtn=document.getElementById('snd');
-function paintSnd(){sndBtn.textContent=soundOn?'Sound on':'Sound off';sndBtn.classList.toggle('on',soundOn)}
+
+// ---------- sound ----------
+let actx=null;
 function ensureAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}}
-function click(big){
-  if(!soundOn||!actx||actx.state!=='running')return;
-  const t=actx.currentTime,len=Math.floor(actx.sampleRate*.03),buf=actx.createBuffer(1,len,actx.sampleRate),ch=buf.getChannelData(0);
-  for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/len,6);
+function noise(freq,gain,len){
+  const t=actx.currentTime,n=Math.floor(actx.sampleRate*len),buf=actx.createBuffer(1,n,actx.sampleRate),ch=buf.getChannelData(0);
+  for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/n,6);
   const src=actx.createBufferSource();src.buffer=buf;
-  const bp=actx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=big?1800:3200;bp.Q.value=3;
-  const g=actx.createGain();g.gain.value=big?.35:.18;
-  src.connect(bp).connect(g).connect(actx.destination);src.start(t);
+  const bp=actx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=freq;bp.Q.value=3;
+  const g=actx.createGain();g.gain.value=gain;src.connect(bp).connect(g).connect(actx.destination);src.start(t);
 }
-const DAYS=['SUN','MON','TUE','WED','THU','FRI','SAT'],MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function click(big){if(store.tick&&actx&&actx.state==='running')noise(big?1800:3200,big?.35:.18,.03)}
+function chime(){
+  if(!actx||actx.state!=='running')return;
+  const t=actx.currentTime;
+  [[880,0],[1320,.18],[880,.5],[1320,.68]].forEach(([f,dt])=>{
+    const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t+dt);g.gain.linearRampToValueAtTime(.4,t+dt+.01);g.gain.exponentialRampToValueAtTime(.001,t+dt+.35);
+    o.connect(g).connect(actx.destination);o.start(t+dt);o.stop(t+dt+.4);
+  });
+}
+
+// ---------- ringing (timer end or alarm) ----------
+let ringing=false,ringT=null,ringStart=0;
+function startRing(){
+  if(ringing)return;ringing=true;ringStart=Date.now();
+  cap.classList.add('ring');$('ringmsg').classList.add('show');
+  chime();ringT=setInterval(()=>{chime();if(Date.now()-ringStart>5*60e3)stopRing()},1200);
+  if(navigator.vibrate)navigator.vibrate([400,200,400]);
+}
+function stopRing(){ringing=false;clearInterval(ringT);cap.classList.remove('ring');$('ringmsg').classList.remove('show')}
+
+// ---------- timer ----------
+let tMins=store.tMins||5,tEnd=0;
+function paintTimer(){$('tmins').textContent=tMins+' min';$('tgo').textContent=tEnd?'Cancel':'Start';$('tgo').classList.toggle('go',!tEnd)}
+function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
+
+// ---------- alarm ----------
+let alarmFiredKey='';
+function paintAlarm(){const b=$('aset');b.textContent=store.alarm?'Alarm on':'Alarm off';b.classList.toggle('on',!!store.alarm);$('atime').value=store.alarmTime||'07:00'}
+
+// ---------- tick loop ----------
+const DAYS=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'],MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 function tick(first){
   const now=new Date();
   let bigTurn=false,changed=false;
@@ -147,55 +199,73 @@ function tick(first){
     const v=d.get(now);
     if(v===d.last)return;
     changed=true;
-    if(first){go(d,v,true)}
-    else{const delta=((v-d.last)%d.n+d.n)%d.n;go(d,d.to+delta,false);if(i<2)bigTurn=true}
+    if(first)go(d,v,true);
+    else{const delta=((v-d.last)%d.n+d.n)%d.n;go(d,d.to+delta,false);if(i===1||i===2)bigTurn=true}
     d.last=v;
   });
   if(!first&&changed)click(bigTurn);
-  const ds=`${DAYS[now.getDay()]}  ${now.getDate()}  ${MON[now.getMonth()]}  ${now.getFullYear()}`;
-  if(dateEl.textContent!==ds)dateEl.textContent=ds;
+  // timer
+  if(tEnd&&Date.now()>=tEnd){tEnd=0;paintTimer();startRing()}
+  // alarm: fires once at the set minute
+  if(store.alarm&&store.alarmTime){
+    const hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+    const key=now.toDateString()+' '+hm;
+    if(hm===store.alarmTime&&alarmFiredKey!==key){alarmFiredKey=key;startRing()}
+  }
+  // under the capsule: the date only
+  const st=`${MON[now.getMonth()]} ${now.getDate()} ${now.getFullYear()}`;if(status.textContent!==st)status.textContent=st;
+  // timer countdown shows on its own button inside the hidden panel
+  if(tEnd){const t='Cancel  '+fmt(tEnd-Date.now());if($('tgo').textContent!==t)$('tgo').textContent=t}
 }
-let skin='gold';
-try{skin=localStorage.getItem('spinSkin')||'gold'}catch(e){}
+
+// ---------- look ----------
+let skin=store.skin||'gold';
 function setSkin(name){
-  const s=SKINS[name]||SKINS.gold;skin=SKINS[name]?name:'gold';
+  const s=SKINS[name]||SKINS.gold;skin=SKINS[name]?name:'gold';store.skin=skin;save();
   const st=document.documentElement.style;
   cap.style.setProperty('--img',`url(${s.img})`);cap.style.setProperty('--ar',s.ar);
   st.setProperty('--ink',s.ink);st.setProperty('--blend',s.blend);st.setProperty('--dateInk',s.date);
   st.setProperty('--font',FONT);st.setProperty('--fw',700);st.setProperty('--fs','condensed');
   op=s.op;
-  els.forEach((el,i)=>{el.style.left=s.x[i+1]+'%';el.style.width=(s.x[i+2]-s.x[i+1])+'%';el.style.top=s.top+'%';el.style.height=(s.bot-s.top)+'%'});
-  const nm=document.getElementById('name');
-  nm.style.left=s.x[0]+'%';nm.style.width=(s.x[1]-s.x[0])+'%';nm.style.top=s.top+'%';nm.style.height=(s.bot-s.top)+'%';
-  document.querySelectorAll('.seam').forEach((sm,i)=>{sm.style.left=s.x[i+1]+'%';sm.style.top=(s.top-1.5)+'%';sm.style.height=(s.bot-s.top+3)+'%'});
-  nm.style.opacity=s.op;
-  document.querySelectorAll('#skins [data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===skin));
-  try{localStorage.setItem('spinSkin',skin)}catch(e){}
+  els.forEach((el,i)=>{el.style.left=s.x[i]+'%';el.style.width=(s.x[i+1]-s.x[i])+'%';el.style.top=s.top+'%';el.style.height=(s.bot-s.top)+'%'});
+    document.querySelectorAll('.seam').forEach((sm,i)=>{sm.style.left=s.x[i+1]+'%';sm.style.top=(s.top-1.5)+'%';sm.style.height=(s.bot-s.top+3)+'%'});
+  document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===skin));
   requestAnimationFrame(layout);
 }
-setSkin(skin);paintSnd();
+function paintTick(){$('snd').textContent=store.tick?'Tick on':'Tick off';$('snd').classList.toggle('on',!!store.tick)}
+
+setSkin(skin);paintTick();paintTimer();paintAlarm();
 if(document.fonts)document.fonts.ready.then(layout);
 requestAnimationFrame(()=>{layout();tick(true)});
 setInterval(()=>tick(false),100);
 const ro=new ResizeObserver(layout);ro.observe(cap);
-// Keep screen awake, full screen, auto-hide controls.
+
+// ---------- hidden controls: tap the screen to show, hide after 8 s ----------
 let lock=null,hideT=null;
-const hint=document.getElementById('hint');
 async function wake(){try{if('wakeLock' in navigator&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}}catch(e){}}
-function showHint(){hint.classList.remove('off');clearTimeout(hideT);hideT=setTimeout(()=>hint.classList.add('off'),5000)}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){wake();for(const d of drums){d.last=null}tick(true)}});
-document.getElementById('skins').addEventListener('click',e=>{
-  e.stopPropagation();ensureAudio();
+function showPanel(){panel.classList.remove('off');armHide()}
+function armHide(){clearTimeout(hideT);hideT=setTimeout(()=>{if(!panel.contains(document.activeElement))panel.classList.add('off')},8000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){wake();for(const d of drums)d.last=null;tick(true)}});
+document.body.addEventListener('click',()=>{
+  wake();ensureAudio();
+  if(ringing){stopRing();return}
+  if(panel.classList.contains('off'))showPanel();else{panel.classList.add('off');clearTimeout(hideT)}
+});
+panel.addEventListener('click',e=>{
+  e.stopPropagation();ensureAudio();armHide();
+  if(ringing){stopRing();return}
   const b=e.target.closest('button');if(!b)return;
-  if(b.id==='snd'){soundOn=!soundOn;try{localStorage.setItem('spinSound',soundOn?'1':'0')}catch(e){}paintSnd()}
-  else setSkin(b.dataset.s);
-  showHint();
+  if(b.dataset.s)setSkin(b.dataset.s);
+  else if(b.id==='snd'){store.tick=!store.tick;save();paintTick()}
+  else if(b.id==='fs'){(async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){}})()}
+  else if(b.dataset.m){tMins=+b.dataset.m;store.tMins=tMins;save();paintTimer()}
+  else if(b.id==='tminus'){tMins=Math.max(1,tMins-1);store.tMins=tMins;save();paintTimer()}
+  else if(b.id==='tplus'){tMins=Math.min(600,tMins+1);store.tMins=tMins;save();paintTimer()}
+  else if(b.id==='tgo'){tEnd=tEnd?0:Date.now()+tMins*60e3;paintTimer();tick(false)}
+  else if(b.id==='aset'){store.alarm=!store.alarm;store.alarmTime=$('atime').value||'07:00';alarmFiredKey='';save();paintAlarm();tick(false)}
 });
-document.body.addEventListener('click',async()=>{
-  wake();ensureAudio();showHint();
-  try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){}
-});
-showHint();
+$('atime').addEventListener('change',()=>{store.alarmTime=$('atime').value||'07:00';alarmFiredKey='';save();tick(false);armHide()});
+$('atime').addEventListener('blur',armHide);
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
 </script>
