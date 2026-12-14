@@ -34,7 +34,7 @@ body{display:flex;align-items:center;justify-content:center;padding:env(safe-are
 .name span{display:block;white-space:nowrap;animation:roll 1.4s cubic-bezier(.25,1.3,.45,1) both}
 @keyframes roll{from{transform:translateY(-120%) scaleY(.4);opacity:0}to{transform:none;opacity:1}}
 .seam{position:absolute;width:2px;margin-left:-1px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85) 6%,rgba(0,0,0,.85) 94%,transparent);box-shadow:1px 0 0 rgba(255,255,255,.3)}
-.date{font-family:var(--font);font-stretch:var(--fs);font-weight:var(--fw);color:var(--dateInk);font-size:calc(min(64vw,58vh*3.17)*.032);letter-spacing:.12em;opacity:.85}
+.date{font-family:var(--font);font-stretch:var(--fs);font-weight:500;color:var(--dateInk);font-size:calc(min(64vw,58vh*3.17)*.017);letter-spacing:.22em;opacity:.7}
 .hint{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .8s}
 .hint.off{opacity:0;pointer-events:none}
 .skins{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -142,15 +142,16 @@ function click(big){
 const DAYS=['SUN','MON','TUE','WED','THU','FRI','SAT'],MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 function tick(first){
   const now=new Date();
-  let bigTurn=false;
+  let bigTurn=false,changed=false;
   drums.forEach((d,i)=>{
     const v=d.get(now);
     if(v===d.last)return;
+    changed=true;
     if(first){go(d,v,true)}
     else{const delta=((v-d.last)%d.n+d.n)%d.n;go(d,d.to+delta,false);if(i<2)bigTurn=true}
     d.last=v;
   });
-  if(!first)click(bigTurn);
+  if(!first&&changed)click(bigTurn);
   const ds=`${DAYS[now.getDay()]}  ${now.getDate()}  ${MON[now.getMonth()]}  ${now.getFullYear()}`;
   if(dateEl.textContent!==ds)dateEl.textContent=ds;
 }
